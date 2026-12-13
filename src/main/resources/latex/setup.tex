@@ -114,3 +114,22 @@
 \setlength{\cftsecindent}{1em}
 \setlength{\cftsecnumwidth}{2em}
 \setlength{\cftbeforesecskip}{0pt}
+
+% checkboxes: the lua filter checkboxes.lua turns "[ ]" into \dpsgBallotBox and "[x]" into \dpsgBallotBoxX.
+% The box sits on the baseline and is roughly as high as a capital letter.
+\newcommand{\dpsgBallotBoxFrame}{\draw[line width=0.6pt] (0,-0.06em) rectangle (0.76em,0.70em);}
+\DeclareRobustCommand{\dpsgBallotBox}{\tikz[baseline=0pt]{\dpsgBallotBoxFrame}}
+\DeclareRobustCommand{\dpsgBallotBoxX}{\tikz[baseline=0pt]{\dpsgBallotBoxFrame
+	\draw[line width=0.8pt, line cap=round] (0.15em,0.09em) -- (0.61em,0.55em) (0.15em,0.55em) -- (0.61em,0.09em);}}
+
+% Unicode characters pdflatex has no glyph for (emoji, symbols, …) are dropped with a warning in the log,
+% instead of aborting the whole letter with "Unicode character … not set up for use with LaTeX".
+\makeatletter
+\def\UTFviii@undefined@err#1{\PackageWarning{dpsg}{Unsupported Unicode character dropped}}
+\makeatother
+
+% footnotes (markdown [^1]): the content is set in a paracol column, whose default column-wise footnotes end up
+% directly below the text when the column ends mid-page. Merged footnotes are placed at the bottom of the page.
+\footnotelayout{m}
+% no first-line indent for further paragraphs of a footnote (KOMA default is 1em)
+\deffootnote[1em]{1.5em}{0pt}{\textsuperscript{\thefootnotemark}}

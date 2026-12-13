@@ -140,8 +140,10 @@ fun convertMarkdownToLatex(content: String): String? {
         "--lua-filter=${luaFilterBasePath}/table_fix.lua",
         "--lua-filter=${luaFilterBasePath}/name_coloring.lua",
         "--lua-filter=${luaFilterBasePath}/metadata_table.lua",
+        "--lua-filter=${luaFilterBasePath}/checkboxes.lua",
         "--wrap=preserve",
-        "-f", "markdown+lists_without_preceding_blankline+hard_line_breaks+citations",
+        // -task_lists: "- [ ] item" stays plain text for checkboxes.lua instead of becoming a Unicode ☐
+        "-f", "markdown+lists_without_preceding_blankline+hard_line_breaks+citations-task_lists",
         "-t", "latex"
     )
 
